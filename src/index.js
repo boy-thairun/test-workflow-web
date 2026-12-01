@@ -1,1 +1,1 @@
-#testaddindex.js
+//testaddindex.js
