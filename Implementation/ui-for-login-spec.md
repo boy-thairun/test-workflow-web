@@ -7,7 +7,7 @@
 ช่องว่าง: พฤติกรรมของฟอร์มเอง (validation, กันกดซ้ำ, error ฝั่ง network, ล้างข้อความ error) ยังไม่มีเทสต์
 
 ## สิ่งที่จะสร้าง
-ไฟล์เดียว: `Implementation/login-ui-spec.md` (รูปแบบเดียวกับ `Implementation/virtual-room-web-spec.md` — ภาษาไทย, ตาราง)
+ไฟล์เดียว: `Implementation/ui-for-login-spec.md` (รูปแบบเดียวกับ `Implementation/virtual-room-web-spec.md` — ภาษาไทย, ตาราง)
 เนื้อหา: บริบทสั้น, เครื่องมือ, TDD Matrix, ลำดับ RED → GREEN → REFACTOR, คำสั่งตรวจ
 
 ## เครื่องมือ
@@ -32,11 +32,15 @@
 
 ## ลำดับงาน (ตาม AGENTS.md)
 1. RED: เขียน `tests/e2e/login.spec.ts` ตาม matrix → รัน `pnpm test:e2e` ยืนยันว่าเคสที่ล้มล้มเพราะพฤติกรรม ไม่ใช่ syntax → Draft PR เข้า `develop` แล้วรอ Dev
-   - หมายเหตุ: โค้ดปัจจุบันน่าจะผ่านหลายเคสแล้ว (characterization) ให้ระบุในสเปกว่าเคสไหนเป็น regression guard
+   - ผล RED (DEV-6138): TC-01..09 ผ่านทั้งหมดกับโค้ดปัจจุบัน เพราะพฤติกรรมมีอยู่แล้ว ทุกเคสจึงเป็น regression guard ตรวจแล้วว่าเทสต์จับได้จริงด้วยการทำลาย `src/app/main.ts` ชั่วคราว (ลบ `required`, การ disable ปุ่ม, การล้าง alert, ข้อความ API ล่ม) แล้ว TC-02, TC-04, TC-06, TC-07 ล้มตามคาด
 2. GREEN: แก้เฉพาะ `src/app/**`, `src/auth/**` ให้เคสที่ล้มผ่าน
 3. REFACTOR + `pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e`
 
 Owned Paths: `tests/e2e/login.spec.ts`, `src/app/**`, `src/auth/**`
 
+Must Not Modify: `.github/`, `.agents/`, `.clickup-workflow.toml`, `tests/e2e/auth.spec.ts`, `tests/auth/**`, `package.json`, `pnpm-lock.yaml`, `playwright.config.ts`, `vitest.config.ts` และสเปกอื่นใน `Implementation/` — ถ้าต้องแก้ให้หยุดและแจ้ง `CROSS-OWNERSHIP CHANGE REQUIRED`
+
+ClickUp: DEV-6138 · branch `feat/DEV-6138-login-ui-tests` · Draft PR (RED) เข้า `develop` แล้วอัปเดตช่อง PR Link ในการ์ด
+
 ## Verification
-- เปิดไฟล์ `Implementation/login-ui-spec.md` ตรวจว่า TC-01..09 ครบและอ้าง selector/ข้อความตรงกับ `src/app/main.ts`
+- เปิดไฟล์ `Implementation/ui-for-login-spec.md` ตรวจว่า TC-01..09 ครบและอ้าง selector/ข้อความตรงกับ `src/app/main.ts`
